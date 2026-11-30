@@ -1,0 +1,7 @@
+export * from './site'
+export * from './destinations'
+export * from './packages'
+export * from './home'
+export * from './testimonials'
+export * from './about'
+export { img, photos } from './images'
