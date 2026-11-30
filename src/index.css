@@ -12,8 +12,10 @@
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { @apply font-sans text-slate-600 bg-white antialiased; }
-h1, h2, h3 { @apply font-display text-ink; }
+@layer base {
+  body { @apply font-sans text-slate-600 bg-white antialiased; }
+  h1, h2, h3 { @apply font-display text-ink; }
+}
 
 @keyframes float { 50% { transform: translateY(-10px); } }
 .animate-float { animation: float 4s ease-in-out infinite; }
