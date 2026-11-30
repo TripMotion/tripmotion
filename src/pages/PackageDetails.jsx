@@ -9,7 +9,7 @@ import NotFound from './NotFound'
 
 const List = ({ title, items, Icon, color }) => (
   <div>
-    <h3 className="text-lg font-bold">{title}</h3>
+    <h3 className="text-lg">{title}</h3>
     <ul className="mt-3 space-y-2 text-sm">
       {items.map((i) => <li key={i} className="flex items-start gap-2"><Icon size={16} className={`mt-0.5 shrink-0 ${color}`} />{i}</li>)}
     </ul>
@@ -26,12 +26,12 @@ export default function PackageDetails() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
           <div>
-            <h2 className="text-2xl font-bold">Itinerary</h2>
+            <h2 className="text-2xl">Itinerary</h2>
             <ol className="mt-6 space-y-6 border-l-2 border-brand/30 pl-6">
               {p.itinerary.map((s) => (
                 <li key={s.title} className="relative">
                   <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-brand" />
-                  <p className="text-xs font-semibold uppercase tracking-wider text-sea">{s.day}</p>
+                  <p className="text-sm font-semibold text-sea">{s.day}</p>
                   <h3 className="font-bold">{s.title}</h3>
                   <p className="mt-1 text-sm">{s.text}</p>
                 </li>

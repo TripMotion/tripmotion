@@ -1,25 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Poppins", system-ui, sans-serif;
-  --font-display: "Montserrat", system-ui, sans-serif;
-  --color-brand: hsl(214 57% 51%);
-  --color-brand-light: hsl(214 56% 58%);
-  --color-brand-dark: hsl(214 72% 33%);
-  --color-ink: hsl(208 97% 12%);
-  --color-sea: hsl(197 100% 36%);
-  --color-mist: hsl(210 30% 97%);
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Young Serif", Georgia, serif;
+  --color-ink: #0f1535;
+  --color-brand: #26336f;       /* indigo */
+  --color-brand-dark: #171f4d;
+  --color-brand-light: #f5a524; /* marigold */
+  --color-sea: #b26a00;         /* dark amber: readable small text on light */
+  --color-mist: #f3f4f7;        /* marble */
+  --color-line: #dde1ee;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 @layer base {
-  body { @apply font-sans text-slate-600 bg-white antialiased; }
-  h1, h2, h3 { @apply font-display text-ink; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply font-sans text-[17px] leading-relaxed text-slate-700 bg-white antialiased; font-synthesis: none; }
+  h1, h2, h3 { @apply font-display font-normal text-ink; line-height: 1.08; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.6rem, 6.2vw, 4.9rem); }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+  h3 { font-size: 1.35rem; line-height: 1.2; }
+  p { max-width: 68ch; }
+  :focus-visible { outline: 3px solid var(--color-brand-light); outline-offset: 3px; }
 }
 
-@keyframes float { 50% { transform: translateY(-10px); } }
-.animate-float { animation: float 4s ease-in-out infinite; }
+/* Hero route: drawn once on load */
+.route-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s cubic-bezier(.5,0,.2,1) .5s forwards; }
+.route-stop { opacity: 0; animation: pop .5s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.route-stop { transform-box: fill-box; transform-origin: center; }
+
+/* Reduced motion: stop all animation, transitions, smooth scroll and hover zooms */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-float { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .route-line { animation: none; stroke-dashoffset: 0; }
+  .route-stop { animation: none; opacity: 1; transform: none; }
+  .group:hover img { transform: none !important; }
 }

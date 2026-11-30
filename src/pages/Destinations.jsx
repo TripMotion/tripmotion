@@ -7,21 +7,23 @@ import Section from '../components/ui/Section'
 export default function Destinations() {
   return (
     <>
-      <PageHero title="Destinations" text="Explore the cities we cover — each with handcrafted tours." image={destinations[0].image} />
+      <PageHero title="Destinations" text="The cities we cover, and what makes each one worth a day." image={destinations[0].image} />
       <Section>
-        <div className="space-y-16">
+        <div className="space-y-24">
           {destinations.map((d, i) => (
-            <article key={d.slug} className="grid items-center gap-8 md:grid-cols-2">
-              <img src={d.image} alt={d.name} loading="lazy" className={`aspect-[4/3] w-full rounded-2xl object-cover shadow-lg ${i % 2 ? 'md:order-2' : ''}`} />
+            <article key={d.slug} className="grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+              <div className={`mx-auto w-full max-w-sm overflow-hidden rounded-t-full bg-line ${i % 2 ? 'md:order-2' : ''}`}>
+                <img src={d.image} alt={d.name} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+              </div>
               <div>
-                <p className="text-sm font-semibold uppercase tracking-widest text-sea">{d.state}</p>
-                <h2 className="mt-1 text-3xl font-bold">{d.name} — {d.tagline}</h2>
-                <p className="mt-3">{d.summary}</p>
-                <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-ink">
+                <p className="font-semibold text-sea">{d.state}</p>
+                <h2 className="mt-1">{d.name}: {d.tagline.toLowerCase()}</h2>
+                <p className="mt-4">{d.summary}</p>
+                <ul className="mt-6 grid max-w-md grid-cols-2 gap-x-6 gap-y-2 border-t-2 border-ink pt-5 text-[15px] text-ink">
                   {d.highlights.map((h) => <li key={h} className="flex items-center gap-2"><Check size={16} className="text-brand" />{h}</li>)}
                 </ul>
-                <p className="mt-4 text-sm">Best time to visit: <b className="text-ink">{d.bestTime}</b></p>
-                <Link to={`/packages?destination=${d.slug}`} className="mt-6 inline-block rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">View {d.name} packages</Link>
+                <p className="mt-5 text-[15px]">Best time to visit: <b className="text-ink">{d.bestTime}</b></p>
+                <Link to={`/packages?destination=${d.slug}`} className="mt-7 inline-block rounded-full bg-brand px-7 py-3 font-semibold text-white transition hover:bg-ink">See {d.name} packages</Link>
               </div>
             </article>
           ))}

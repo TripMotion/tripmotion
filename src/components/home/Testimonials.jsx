@@ -8,7 +8,7 @@ export default function Testimonials() {
   if (!testimonials.length) return null
   return (
     <Section id="testimonials">
-      <Heading kicker="Happy travellers" title="What our guests say" />
+      <Heading title="What our guests say" />
       <div className="grid gap-6 md:grid-cols-3">
         {testimonials.map((t) => (
           <figure key={t.name} className="rounded-2xl border border-slate-200 p-6">

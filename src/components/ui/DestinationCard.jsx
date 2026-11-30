@@ -1,19 +1,15 @@
 import { Link } from 'react-router-dom'
-import { MapPin } from 'lucide-react'
 
-export default function DestinationCard({ d }) {
+// Mughal-arch crop; offset set by parent for a staggered skyline.
+export default function DestinationCard({ d, className = '' }) {
   return (
-    <Link
-      to={`/packages?destination=${d.slug}`}
-      className="group relative block aspect-[4/5] overflow-hidden rounded-2xl shadow-lg transition hover:-translate-y-1 hover:shadow-2xl"
-    >
-      <img src={d.image} alt={`${d.name}, ${d.state}`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-        <p className="flex items-center gap-1 text-sm text-white/80"><MapPin size={14} /> {d.state}</p>
-        <h3 className="text-2xl font-bold text-white">{d.name}</h3>
-        <p className="mt-1 text-sm text-white/85">{d.tagline}</p>
+    <Link to={`/packages?destination=${d.slug}`} className={`group block ${className}`}>
+      <div className="overflow-hidden rounded-t-full bg-line">
+        <img src={d.image} alt={`${d.name}, ${d.state}`} loading="lazy" className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105" />
       </div>
+      <h3 className="mt-5 text-2xl">{d.name}</h3>
+      <p className="text-sm text-slate-600">{d.tagline}</p>
+      <p className="mt-2 text-sm font-semibold text-brand underline decoration-brand-light decoration-2 underline-offset-4">See {d.name} tours</p>
     </Link>
   )
 }

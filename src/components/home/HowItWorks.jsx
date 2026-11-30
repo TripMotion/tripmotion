@@ -5,13 +5,15 @@ import Heading from '../ui/Heading'
 export default function HowItWorks() {
   return (
     <Section id="how-it-works" tone="mist">
-      <Heading kicker="Simple process" title="How it works" />
-      <ol className="grid gap-8 md:grid-cols-3">
+      <Heading title="How it works" text="Three steps from first message to wheels rolling." />
+      <ol className="grid gap-10 md:grid-cols-3">
         {howItWorks.map((s, i) => (
-          <li key={s.title} className="relative rounded-2xl bg-white p-8 shadow-md">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand font-bold text-white">{i + 1}</span>
-            <h3 className="mt-4 text-xl font-bold">{s.title}</h3>
-            <p className="mt-2 text-sm">{s.text}</p>
+          <li key={s.title} className="flex gap-5">
+            <span className="font-display text-6xl leading-none text-brand-light" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p className="mt-2 text-[15px]">{s.text}</p>
+            </div>
           </li>
         ))}
       </ol>
