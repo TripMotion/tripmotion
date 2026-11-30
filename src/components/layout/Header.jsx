@@ -13,7 +13,7 @@ export default function Header() {
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
-  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => { setOpen(false) }, [pathname])
   const solid = scrolled || open
   const link = ({ isActive }) =>
     `text-sm font-medium transition-colors hover:text-brand-light ${solid ? 'text-ink' : 'text-white'} ${isActive ? 'underline underline-offset-8 decoration-brand-light decoration-2' : ''}`
