@@ -1,11 +1,11 @@
 export const about = {
   story:
-    'TripMotion started in Agra with a simple idea: make exploring India feel effortless. We design private, well-paced tours around the Golden Triangle and beyond, handled by people who live here.',
+    'TripMotion started in Agra with a simple idea: the best trips are the ones that feel effortless. We build private, well-paced journeys through Agra, Fatehpur Sikri, Mathura and Vrindavan — the places we know by heart — for travellers who found us on Instagram and want more than a checklist.',
   vision:
-    'To be the most trusted local travel partner for visitors discovering India — one honest, well-planned journey at a time.',
+    'To be the most trusted local travel partner for exploring the Taj, Akbar’s capital and Krishna’s Braj — one honest, beautifully planned journey at a time.',
   values: [
-    { title: 'Honest', text: 'Clear pricing and realistic itineraries.' },
-    { title: 'Personal', text: 'Every trip is shaped around you.' },
-    { title: 'Local', text: 'Local guides, local stays, local flavour.' },
+    { title: 'Honest', text: 'Clear quotes, real inclusions, itineraries that actually fit the day.' },
+    { title: 'Personal', text: 'Every trip is shaped around your dates, interests and camera roll.' },
+    { title: 'Local', text: 'Local guides, local drivers, local food and the stories in between.' },
   ],
 }

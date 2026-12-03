@@ -1,35 +1,41 @@
-import { img, photos } from './images'
+import { img } from './images'
 
 export const destinations = [
   {
     slug: 'agra',
     name: 'Agra',
     state: 'Uttar Pradesh',
-    tagline: 'Home of the Taj Mahal',
-    summary: 'Marble monuments, Mughal forts and sunrise views over the Yamuna.',
-    highlights: ['Taj Mahal', 'Agra Fort', 'Mehtab Bagh', 'Fatehpur Sikri'],
+    tagline: 'The city of marble',
+    summary:
+      'Sunrise over the Taj Mahal, the red sandstone walls of Agra Fort and quiet evenings across the Yamuna.',
+    highlights: ['Taj Mahal', 'Agra Fort', 'Mehtab Bagh', 'Itmad-ud-Daulah', 'Marble inlay workshops'],
     bestTime: 'Oct – Mar',
-    image: img(photos.taj, 1200),
+    drive: 'Start here · 0 km',
+    image: img('taj', 1280),
   },
   {
-    slug: 'jaipur',
-    name: 'Jaipur',
-    state: 'Rajasthan',
-    tagline: 'The Pink City',
-    summary: 'Royal palaces, hilltop forts and bustling bazaars.',
-    highlights: ['Amber Fort', 'Hawa Mahal', 'City Palace', 'Jantar Mantar'],
+    slug: 'fatehpur-sikri',
+    name: 'Fatehpur Sikri',
+    state: 'Uttar Pradesh',
+    tagline: "Akbar's lost capital",
+    summary:
+      'A guided walk through a red sandstone city frozen in time — grand gateways, quiet courtyards and Sufi legends.',
+    highlights: ['Buland Darwaza', 'Jama Masjid', 'Diwan-i-Khas', 'Panch Mahal', 'Tomb of Salim Chishti'],
     bestTime: 'Oct – Mar',
-    image: img(photos.hawaMahal, 1200),
+    drive: '40 km from Agra',
+    image: img('fatehpur', 1280),
   },
   {
-    slug: 'delhi',
-    name: 'Delhi',
-    state: 'NCT of Delhi',
-    tagline: 'Where old meets new',
-    summary: 'Centuries of history, street food and grand colonial boulevards.',
-    highlights: ['India Gate', 'Red Fort', "Humayun's Tomb", 'Chandni Chowk'],
+    slug: 'mathura-vrindavan',
+    name: 'Mathura & Vrindavan',
+    state: 'Uttar Pradesh',
+    tagline: "Krishna's own backyard",
+    summary:
+      'Ghats at dawn, temple bells, painted lanes and the warmest hospitality on the Braj circuit.',
+    highlights: ['Krishna Janmabhoomi', 'Vishram Ghat', 'Banke Bihari Temple', 'ISKCON Temple', 'Prem Mandir'],
     bestTime: 'Oct – Mar',
-    image: img(photos.indiaGate, 1200),
+    drive: '65 km from Fatehpur Sikri',
+    image: img('vrindavan', 1280),
   },
 ]
 

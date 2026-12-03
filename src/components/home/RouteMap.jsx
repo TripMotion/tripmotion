@@ -1,34 +1,57 @@
-// Golden Triangle drawn as a route. Distances are approximate road km.
-const stops = { Delhi: [205, 55], Agra: [300, 235], Jaipur: [60, 215] }
-const legs = [
-  ['Delhi', 'Agra', '230 km', [318, 135]],
-  ['Agra', 'Jaipur', '240 km', [180, 270]],
-  ['Jaipur', 'Delhi', '280 km', [75, 120]],
-]
-const curve = (a, b) => {
-  const [x1, y1] = stops[a], [x2, y2] = stops[b]
-  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2
-  return `M${x1} ${y1} Q${mx + (y2 - y1) * 0.12} ${my - (x2 - x1) * 0.12} ${x2} ${y2}`
+const stops = {
+  'Fatehpur Sikri': [92, 168],
+  Agra: [248, 232],
+  Mathura: [238, 108],
+  Vrindavan: [318, 70],
 }
+
+// Fatehpur Sikri sits west of Agra, on the Jaipur road — not on the way to Braj.
+// So the map shows a return loop from Agra, plus the separate road north to Mathura and Vrindavan.
+const spurOut = 'M248 232 Q170 196 92 168'
+const spurBack = 'M92 168 Q150 222 248 232'
+const toMathura = 'M248 232 Q288 174 238 108'
+const toVrindavan = 'M238 108 Q288 96 318 70'
+
+const dist = [
+  ['40 km each way', 150, 240],
+  ['60 km', 300, 176],
+  ['15 km', 292, 84],
+]
 
 export default function RouteMap() {
   return (
-    <figure className="rounded-t-[10rem] rounded-b-2xl bg-mist p-8 pt-14 text-ink shadow-2xl">
-      <svg viewBox="0 0 360 310" role="img" aria-label="Golden Triangle route: Delhi to Agra 230 km, Agra to Jaipur 240 km, Jaipur to Delhi 280 km" className="w-full">
-        {legs.map(([a, b]) => (
-          <path key={a + b} d={curve(a, b)} pathLength="1" className="route-line" fill="none" stroke="#26336f" strokeWidth="3" strokeLinecap="round" strokeDasharray="1" />
+    <figure className="rounded-t-[10rem] rounded-b-3xl bg-white/95 p-8 pt-14 text-ink shadow-2xl ring-1 ring-ink/10 backdrop-blur">
+      <svg viewBox="0 0 390 300" role="img" aria-label="Authentic route: Agra to Fatehpur Sikri and back, then Agra to Mathura 60 km, then Vrindavan 15 km" className="w-full">
+        {/* Side trip: Agra ↔ Fatehpur Sikri */}
+        <path d={spurOut} pathLength="1" className="route-line" fill="none" stroke="#b26a00" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1" opacity=".8" />
+        <path d={spurBack} pathLength="1" className="route-line" fill="none" stroke="#b26a00" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1" opacity=".55" />
+
+        {/* Main road: Agra → Mathura → Vrindavan */}
+        <path d={toMathura} pathLength="1" className="route-line" fill="none" stroke="#26336f" strokeWidth="3" strokeLinecap="round" strokeDasharray="1" />
+        <path d={toVrindavan} pathLength="1" className="route-line" fill="none" stroke="#26336f" strokeWidth="3" strokeLinecap="round" strokeDasharray="1" />
+
+        {dist.map(([label, x, y]) => (
+          <text key={label} x={x} y={y} textAnchor="middle" fontSize="10.5" fill="#b26a00" fontFamily="Figtree, sans-serif" fontWeight="700">{label}</text>
         ))}
-        {legs.map(([a, b, km, [x, y]]) => (
-          <text key={km} x={x} y={y} textAnchor="middle" fontSize="13" fill="#475569">{km}</text>
-        ))}
+
         {Object.entries(stops).map(([name, [x, y]], i) => (
-          <g key={name} className="route-stop" style={{ animationDelay: `${0.4 + i * 0.7}s` }}>
-            <circle cx={x} cy={y} r="11" fill="#f5a524" stroke="#0f1535" strokeWidth="3" />
-            <text x={x} y={y + (name === 'Delhi' ? -22 : 32)} textAnchor="middle" fontSize="19" fontFamily="'Young Serif', serif" fill="#0f1535">{name}</text>
+          <g key={name} className="route-stop" style={{ animationDelay: `${0.35 + i * 0.45}s` }}>
+            <circle cx={x} cy={y} r="10" fill="#f5a524" stroke="#0f1535" strokeWidth="3" />
+            <text x={x} y={y - (name === 'Agra' ? -28 : 21)} textAnchor="middle" fontSize={name.length > 8 ? 12 : 17} fontFamily="'Young Serif', serif" fill="#0f1535">{name}</text>
           </g>
         ))}
+
+        {/* A separate shuttle loops Agra–Fatehpur Sikri and back, while the main trip continues to Braj */}
+        <circle className="route-traveler" r="5" fill="#f5a524" stroke="#0f1535" strokeWidth="2">
+          <animateMotion dur="6s" repeatCount="indefinite" path={`${spurOut} ${spurBack}`} />
+        </circle>
+        <circle className="route-traveler" r="5.5" fill="#26336f" stroke="#f5a524" strokeWidth="2" style={{ animationDelay: '2.6s' }}>
+          <animateMotion dur="7s" repeatCount="indefinite" path={`${toMathura} ${toVrindavan}`} />
+        </circle>
       </svg>
-      <figcaption className="mt-2 text-center text-sm text-slate-600">The Golden Triangle: three cities, about 750 km by private car.</figcaption>
+      <figcaption className="mt-3 text-center text-sm text-slate-600">
+        Agra ↔ Fatehpur Sikri is a side trip. The Braj road runs north to Mathura, then Vrindavan.
+      </figcaption>
     </figure>
   )
 }
